@@ -93,7 +93,7 @@ function checkHomogeneousPrimitives(
     if (type === null || !primitiveScalarSchema.safeParse(value).success) {
       ctx.addIssue({
         code: "custom",
-        message: "all values must be valid primitives",
+        error: "all values must be valid primitives",
       });
       return;
     }
@@ -103,7 +103,7 @@ function checkHomogeneousPrimitives(
     } else if (type !== expectedType) {
       ctx.addIssue({
         code: "custom",
-        message: "all values must be the same primitive type",
+        error: "all values must be the same primitive type",
       });
       return;
     }
@@ -121,26 +121,26 @@ function checkMapSizeAndKeys(
   ctx: z.RefinementCtx,
 ): boolean {
   if (map.size < collections.minLength) {
-    ctx.addIssue({ code: "custom", message: "must not be empty" });
+    ctx.addIssue({ code: "custom", error: "must not be empty" });
     return false;
   }
   if (map.size > collections.maxLength) {
     ctx.addIssue({
       code: "custom",
-      message: `must not exceed ${collections.maxLength.toString()} entries`,
+      error: `must not exceed ${collections.maxLength.toString()} entries`,
     });
     return false;
   }
 
   for (const key of map.keys()) {
     if (typeof key !== "string") {
-      ctx.addIssue({ code: "custom", message: "all keys must be strings" });
+      ctx.addIssue({ code: "custom", error: "all keys must be strings" });
       return false;
     }
     if (!isLatin1(key)) {
       ctx.addIssue({
         code: "custom",
-        message: "keys must contain only Latin1 (ISO/IEC 8859-1) characters",
+        error: "keys must contain only Latin1 (ISO/IEC 8859-1) characters",
       });
       return false;
     }
