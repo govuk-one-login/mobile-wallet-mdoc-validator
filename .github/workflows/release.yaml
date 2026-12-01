@@ -52,7 +52,7 @@ jobs:
 
       # Fetch the GitHub App credentials from Secrets Manager and name them from the JSON keys.
       - name: Fetch App credentials from Secrets Manager
-        uses: aws-actions/aws-secretsmanager-get-secrets@2297f9a879480a9e3af9b293ed15c70caf8e1c88 # v3.0.2
+        uses: aws-actions/aws-secretsmanager-get-secrets@e952bd7125c27e5be0060e50955b90a7e5addd99 # v4.0.0
         with:
           secret-ids: |
             ,ci/release_action/mdoc_release_app_mdoc_validator
@@ -60,7 +60,7 @@ jobs:
 
       - name: Generate GitHub App token
         id: app-token
-        uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
         with:
           app-id: ${{ env.CLIENT_ID }}
           private-key: ${{ env.PRIVATE_KEY }}
