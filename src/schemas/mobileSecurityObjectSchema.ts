@@ -26,7 +26,7 @@ export const mobileSecurityObjectSchema = z
     valueDigests: z
       .record(latin1StringMax256, z.map(z.number(), z.instanceof(Uint8Array)))
       .refine((obj) => Object.keys(obj).length > 0, {
-        message: "must NOT have fewer than 1 properties",
+        error: "must NOT have fewer than 1 properties",
       }),
     docType: latin1StringMax128,
     // Structure only. Date ordering and expiry are checked in validateValidityInfo.
