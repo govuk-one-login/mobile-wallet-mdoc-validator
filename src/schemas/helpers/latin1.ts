@@ -19,7 +19,7 @@ export function isLatin1(value: string): boolean {
  * characters only.
  */
 export const latin1String = z.string().refine(isLatin1, {
-  message: "must contain only Latin1 (ISO/IEC 8859-1) characters",
+  error: "must contain only Latin1 (ISO/IEC 8859-1) characters",
 });
 
 /**
@@ -27,7 +27,7 @@ export const latin1String = z.string().refine(isLatin1, {
  * characters. Empty strings are rejected.
  */
 export const latin1StringMax128 = z.string().min(1).max(128).refine(isLatin1, {
-  message: "must contain only Latin1 (ISO/IEC 8859-1) characters",
+  error: "must contain only Latin1 (ISO/IEC 8859-1) characters",
 });
 
 /**
@@ -35,5 +35,5 @@ export const latin1StringMax128 = z.string().min(1).max(128).refine(isLatin1, {
  * characters. Empty strings are rejected.
  */
 export const latin1StringMax256 = z.string().min(1).max(256).refine(isLatin1, {
-  message: "must contain only Latin1 (ISO/IEC 8859-1) characters",
+  error: "must contain only Latin1 (ISO/IEC 8859-1) characters",
 });

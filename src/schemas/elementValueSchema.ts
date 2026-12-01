@@ -10,9 +10,9 @@ const { string, number, uint8Array, collections } = ELEMENT_VALUE_LIMITS;
  * A Latin-1 string of 1–150 characters.
  */
 const stringScalar = latin1String
-  .min(string.minLength, { message: "must not be empty" })
+  .min(string.minLength, { error: "must not be empty" })
   .max(string.maxLength, {
-    message: `must not exceed ${string.maxLength.toString()} characters`,
+    error: `must not exceed ${string.maxLength.toString()} characters`,
   });
 
 /**
@@ -29,10 +29,10 @@ const booleanScalar = z.boolean();
 const uint8ArrayScalar = z
   .instanceof(Uint8Array)
   .refine((bytes) => bytes.byteLength >= uint8Array.minByteLength, {
-    message: "must not be empty",
+    error: "must not be empty",
   })
   .refine((bytes) => bytes.byteLength <= uint8Array.maxByteLength, {
-    message: `must not exceed ${uint8Array.maxByteLength.toString()} bytes`,
+    error: `must not exceed ${uint8Array.maxByteLength.toString()} bytes`,
   });
 
 /**
@@ -93,7 +93,7 @@ function checkHomogeneousPrimitives(
     if (type === null || !primitiveScalarSchema.safeParse(value).success) {
       ctx.addIssue({
         code: "custom",
-        message: "all values must be valid primitives",
+        error: "all values must be valid primitives",
       });
       return;
     }
@@ -103,7 +103,7 @@ function checkHomogeneousPrimitives(
     } else if (type !== expectedType) {
       ctx.addIssue({
         code: "custom",
-        message: "all values must be the same primitive type",
+        error: "all values must be the same primitive type",
       });
       return;
     }
@@ -121,26 +121,26 @@ function checkMapSizeAndKeys(
   ctx: z.RefinementCtx,
 ): boolean {
   if (map.size < collections.minLength) {
-    ctx.addIssue({ code: "custom", message: "must not be empty" });
+    ctx.addIssue({ code: "custom", error: "must not be empty" });
     return false;
   }
   if (map.size > collections.maxLength) {
     ctx.addIssue({
       code: "custom",
-      message: `must not exceed ${collections.maxLength.toString()} entries`,
+      error: `must not exceed ${collections.maxLength.toString()} entries`,
     });
     return false;
   }
 
   for (const key of map.keys()) {
     if (typeof key !== "string") {
-      ctx.addIssue({ code: "custom", message: "all keys must be strings" });
+      ctx.addIssue({ code: "custom", error: "all keys must be strings" });
       return false;
     }
     if (!isLatin1(key)) {
       ctx.addIssue({
         code: "custom",
-        message: "keys must contain only Latin1 (ISO/IEC 8859-1) characters",
+        error: "keys must contain only Latin1 (ISO/IEC 8859-1) characters",
       });
       return false;
     }
@@ -154,9 +154,9 @@ function checkMapSizeAndKeys(
  */
 const primitiveArraySchema = z
   .array(z.unknown())
-  .min(collections.minLength, { message: "must not be empty" })
+  .min(collections.minLength, { error: "must not be empty" })
   .max(collections.maxLength, {
-    message: `must not exceed ${collections.maxLength.toString()} entries`,
+    error: `must not exceed ${collections.maxLength.toString()} entries`,
   })
   .superRefine((values, ctx) => {
     checkHomogeneousPrimitives(values, ctx);
@@ -180,9 +180,9 @@ const primitiveMapSchema = z
  */
 const mapArraySchema = z
   .array(z.map(z.unknown(), z.unknown()))
-  .min(collections.minLength, { message: "must not be empty" })
+  .min(collections.minLength, { error: "must not be empty" })
   .max(collections.maxLength, {
-    message: `must not exceed ${collections.maxLength.toString()} entries`,
+    error: `must not exceed ${collections.maxLength.toString()} entries`,
   })
   .superRefine((maps, ctx) => {
     const flattenedValues: unknown[] = [];
