@@ -19,7 +19,7 @@ export const issuerSignedItemSchema = z
     elementValue: elementValueSchema,
     // Spec requires at least 16 bytes of randomness per item.
     random: z.instanceof(Uint8Array).refine((r) => r.length >= 16, {
-      message: "random must be at least 16 bytes",
+      error: "random must be at least 16 bytes",
     }),
   })
   .strict();

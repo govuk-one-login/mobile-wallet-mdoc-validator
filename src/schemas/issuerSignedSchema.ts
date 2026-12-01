@@ -10,7 +10,7 @@ export const issuerSignedSchema = z
         z.array(encodedDataTag).min(1, "must NOT have fewer than 1 items"),
       )
       .refine((obj) => Object.keys(obj).length > 0, {
-        message: "must NOT have fewer than 1 properties",
+        error: "must NOT have fewer than 1 properties",
       }),
     // COSE_Sign1: [protected header, unprotected header, payload, signature]
     issuerAuth: z.tuple([
