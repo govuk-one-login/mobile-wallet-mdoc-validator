@@ -30,6 +30,14 @@ updates:
       - dependencies
     commit-message:
       prefix: chore
+    ignore:
+      # typescript-eslint's peer range is <6.1.0 and TypeScript 7 has no compiler API.
+      # Remove when typescript-eslint's peerDependencies allow newer TypeScript.
+      # Tracking: https://github.com/typescript-eslint/typescript-eslint/issues/10940
+      - dependency-name: "typescript"
+        update-types:
+          - "version-update:semver-major"
+          - "version-update:semver-minor"
     groups:
       prod-deps:
         dependency-type: "production"
@@ -40,3 +48,5 @@ updates:
         dependency-type: "development"
         patterns:
           - "*"
+        exclude-patterns:
+          - "typescript"
