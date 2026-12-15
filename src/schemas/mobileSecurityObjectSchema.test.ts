@@ -203,13 +203,37 @@ describe("mobileSecurityObjectSchema", () => {
       ).toThrow();
     });
 
-    it("rejects a keyAuthorizations field", () => {
+    it("accepts a valid keyAuthorizations field", () => {
       expect(() =>
         parseMso(
           withMso({
             deviceKeyInfo: {
               ...validMso().deviceKeyInfo,
               keyAuthorizations: { nameSpaces: ["org.test.namespace.1"] },
+            },
+          }),
+        ),
+      ).not.toThrow();
+    });
+    
+    it("rejects an empty keyAuthorizations field", () => {
+      expect(() =>
+        parseMso(
+          withMso({
+            deviceKeyInfo: {
+              ...validMso().deviceKeyInfo,
+              keyAuthorizations: {},
+            },
+          }),
+        ),
+      ).toThrow();
+      
+      expect(() =>
+        parseMso(
+          withMso({
+            deviceKeyInfo: {
+              ...validMso().deviceKeyInfo,
+              keyAuthorizations: { nameSpaces: [] },
             },
           }),
         ),
